@@ -40,8 +40,7 @@ $valueLang = $filterLocale ? [$lang, ''] : null;
                         <!-- Thumbnail -->
                         <?php if ($primaryMedia): ?>
                             <div class="resource__thumbnail">
-                                <?php $altText = $primaryMedia->altText() ?: $primaryMedia->displayTitle() ?: ''; ?>
-                                <?php echo $resource->linkRaw($this->thumbnail($primaryMedia, 'large', ['alt' => $altText])); ?>
+                                <?php echo $resource->linkRaw($this->thumbnail($primaryMedia, 'large')); ?>
                             </div>
                         <?php endif; ?>
 

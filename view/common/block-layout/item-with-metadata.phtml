@@ -1,5 +1,4 @@
 <?php
-$escape = $this->plugin('escapeHtml');
 $translate = $this->plugin('translate');
 $showLocale = (bool) $this->siteSetting('show_locale_label', true);
 ?>
@@ -47,9 +46,8 @@ $showLocale = (bool) $this->siteSetting('show_locale_label', true);
 
                 <!-- Thumbnail -->
                 <?php if ($primaryMedia): ?>
-                    <?php $altText = $primaryMedia->altText() ?: $primaryMedia->displayTitle() ?: ''; ?>
                     <div class="item-with-metadata__thumbnail">
-                        <?php echo $this->thumbnail($primaryMedia, 'large', ['class' => 'item-thumbnail', 'alt' => $altText]); ?>
+                        <?php echo $this->thumbnail($primaryMedia, 'large', ['class' => 'item-thumbnail']); ?>
                     </div>
                 <?php endif; ?>
 
@@ -71,16 +69,8 @@ $showLocale = (bool) $this->siteSetting('show_locale_label', true);
                             <div class="property">
                                 <dt><?php echo $translate('Media'); ?></dt>
                                 <?php foreach ($item->media() as $media): ?>
-                                    <?php
-                                    $altText = $media->altText() ?: $media->displayTitle() ?: '';
-                                    $thumbnail = $this->thumbnail($media, 'square', ['alt' => $altText]);
-                                    $linkContent = sprintf('%s<span class="resource-name">%s</span>',
-                                        $thumbnail,
-                                        $escape($media->displayTitle())
-                                    );
-                                    ?>
                                     <dd class="value">
-                                        <?php echo $media->linkRaw($linkContent, null, ['class' => 'resource-link']); ?>
+                                        <?php echo $media->linkPretty(); ?>
                                     </dd>
                                 <?php endforeach; ?>
                             </div>

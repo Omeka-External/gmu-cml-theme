@@ -64,8 +64,7 @@ if (isset($_GET['view'])) {
             <!-- Thumbnail -->
             <?php if ($primaryMedia): ?>
                 <div class="resource__thumbnail">
-                    <?php $altText = $primaryMedia->altText() ?: $primaryMedia->displayTitle() ?: ''; ?>
-                    <?php echo $media->linkRaw($this->thumbnail($primaryMedia, 'large', ['alt' => $altText])); ?>
+                    <?php echo $media->linkRaw($this->thumbnail($primaryMedia, 'large')); ?>
                 </div>
             <?php endif; ?>
 

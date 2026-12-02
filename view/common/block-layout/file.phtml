@@ -15,7 +15,6 @@ if (isset($alignmentClass)) {
             <?php
             $media = $attachment->media() ?: $item->primaryMedia();
             if ($media) :
-                $altText = $media->altText() ?: $media->displayTitle() ?: '';
             ?>
                 <?php
                 if ($mediaDisplay === 'thumbnail') {
@@ -32,11 +31,10 @@ if (isset($alignmentClass)) {
                         default:
                             throw new \InvalidArgumentException(sprintf('Invalid link type "%s"', $linkType));
                     }
-                    echo $hyperlink->raw($this->thumbnail($media, $thumbnailType, ['alt' => $altText]), $url);
+                    echo $hyperlink->raw($this->thumbnail($media, $thumbnailType), $url);
                 } else {
                     echo $media->render([
                         'thumbnailType' => $thumbnailType,
-                        'thumbnailAttribs' => ['alt' => $altText],
                         'link' => $link,
                     ]);
                 }
